@@ -1,0 +1,50 @@
+minerai,province,var_12m_pct,volatilite_pct,nb_sites,specialisation_pct,potentiel_t_an,potentiel_usd_an,potentiel_index,score_priorite,decision,raison
+cuivre,Lualaba,35.08379888268156,13.709755829024187,,,,,,72.9,Prioritaire,"tendance haussière, volatilité maîtrisée, densité de sites correcte"
+cobalt,Lualaba,,,,,,,,,À étudier,données insuffisantes
+étain,Lualaba,43.55214928357214,23.508171443101013,,,,,,69.7,Prioritaire,"tendance haussière, volatilité maîtrisée, densité de sites correcte"
+or,Lualaba,1.1582060128142002,19.703790676949033,,,,,,54.4,À étudier,tendance pas assez haussière
+coltan,Lualaba,,,,,,,,0.0,Non prioritaire,minerai non présent dans la province
+zinc,Lualaba,21.129441624365477,12.623245071781891,,,,,,0.0,Non prioritaire,minerai non présent dans la province
+diamant,Lualaba,,,,,,,,0.0,Non prioritaire,minerai non présent dans la province
+cuivre,Haut-Katanga,35.08379888268156,13.709755829024187,,,,,,72.9,Prioritaire,"tendance haussière, volatilité maîtrisée, densité de sites correcte"
+cobalt,Haut-Katanga,,,,,,,,,À étudier,données insuffisantes
+étain,Haut-Katanga,43.55214928357214,23.508171443101013,,,,,,69.7,Prioritaire,"tendance haussière, volatilité maîtrisée, densité de sites correcte"
+or,Haut-Katanga,1.1582060128142002,19.703790676949033,,,,,,54.4,À étudier,tendance pas assez haussière
+coltan,Haut-Katanga,,,,,,,,,À étudier,données insuffisantes
+zinc,Haut-Katanga,21.129441624365477,12.623245071781891,,,,,,73.3,Prioritaire,"tendance haussière, volatilité maîtrisée, densité de sites correcte"
+diamant,Haut-Katanga,,,,,,,,0.0,Non prioritaire,minerai non présent dans la province
+cuivre,Sud-Kivu,35.08379888268156,13.709755829024187,5.0,0.6648936170212766,30625.398731564528,444313284.7975382,84.61538461538461,90.8,Prioritaire,"tendance haussière, volatilité maîtrisée, densité de sites correcte"
+cobalt,Sud-Kivu,,,0.0,0.0,0.0,0.0,0.0,0.0,Non prioritaire,minerai non présent dans la province
+étain,Sud-Kivu,43.55214928357214,23.508171443101013,182.0,24.20212765957447,5657.421510028031,292466062.38240904,69.23076923076923,73.9,À étudier,zone saturée
+or,Sud-Kivu,1.1582060128142002,19.703790676949033,503.0,66.88829787234043,,,,67.9,À étudier,tendance pas assez haussière ; zone saturée
+coltan,Sud-Kivu,,,61.0,8.111702127659575,,,,,À étudier,données insuffisantes
+zinc,Sud-Kivu,21.129441624365477,12.623245071781891,0.0,0.0,0.0,0.0,0.0,0.0,Non prioritaire,minerai non présent dans la province
+diamant,Sud-Kivu,,,1.0,0.13297872340425532,,,,,À étudier,données insuffisantes
+cuivre,Nord-Kivu,35.08379888268156,13.709755829024187,0.0,0.0,0.0,0.0,0.0,0.0,Non prioritaire,minerai non présent dans la province
+cobalt,Nord-Kivu,,,0.0,0.0,0.0,0.0,0.0,0.0,Non prioritaire,minerai non présent dans la province
+étain,Nord-Kivu,43.55214928357214,23.508171443101013,108.0,17.647058823529413,3287.8626921452433,169969349.7331405,61.53846153846154,80.6,Prioritaire,"tendance haussière, volatilité maîtrisée, densité de sites correcte"
+or,Nord-Kivu,1.1582060128142002,19.703790676949033,436.0,71.24183006535948,,,,67.9,À étudier,tendance pas assez haussière ; zone saturée
+coltan,Nord-Kivu,,,53.0,8.660130718954248,,,,,À étudier,données insuffisantes
+zinc,Nord-Kivu,21.129441624365477,12.623245071781891,0.0,0.0,0.0,0.0,0.0,0.0,Non prioritaire,minerai non présent dans la province
+diamant,Nord-Kivu,,,15.0,2.450980392156863,,,,,À étudier,données insuffisantes
+cuivre,Maniema,35.08379888268156,13.709755829024187,1.0,0.2403846153846154,2561.2639321499605,37158817.12763163,38.46153846153847,77.0,Prioritaire,"tendance haussière, volatilité maîtrisée, densité de sites correcte"
+cobalt,Maniema,,,0.0,0.0,0.0,0.0,0.0,0.0,Non prioritaire,minerai non présent dans la province
+étain,Maniema,43.55214928357214,23.508171443101013,173.0,41.58653846153847,7737.927327181273,400019891.10596305,76.92307692307693,76.2,À étudier,zone saturée
+or,Maniema,1.1582060128142002,19.703790676949033,192.0,46.15384615384615,,,,67.9,À étudier,tendance pas assez haussière ; zone saturée
+coltan,Maniema,,,14.0,3.3653846153846154,,,,,À étudier,données insuffisantes
+zinc,Maniema,21.129441624365477,12.623245071781891,0.0,0.0,0.0,0.0,0.0,0.0,Non prioritaire,minerai non présent dans la province
+diamant,Maniema,,,36.0,8.653846153846153,,,,,À étudier,données insuffisantes
+cuivre,Tanganyika,35.08379888268156,13.709755829024187,2.0,1.6,933.0318609974856,13536426.23935152,23.076923076923077,72.4,Prioritaire,"tendance haussière, volatilité maîtrisée, densité de sites correcte"
+cobalt,Tanganyika,,,0.0,0.0,0.0,0.0,0.0,0.0,Non prioritaire,minerai non présent dans la province
+étain,Tanganyika,43.55214928357214,23.508171443101013,9.0,7.199999999999999,743.3669094213565,38429095.749446444,46.15384615384615,76.0,Prioritaire,"tendance haussière, volatilité maîtrisée, densité de sites correcte"
+or,Tanganyika,1.1582060128142002,19.703790676949033,91.0,72.8,,,,76.9,À étudier,tendance pas assez haussière
+coltan,Tanganyika,,,23.0,18.4,,,,,À étudier,données insuffisantes
+zinc,Tanganyika,21.129441624365477,12.623245071781891,0.0,0.0,0.0,0.0,0.0,0.0,Non prioritaire,minerai non présent dans la province
+diamant,Tanganyika,,,0.0,0.0,0.0,0.0,0.0,0.0,Non prioritaire,minerai non présent dans la province
+cuivre,Kasaï,35.08379888268156,13.709755829024187,,,,,,0.0,Non prioritaire,minerai non présent dans la province
+cobalt,Kasaï,,,,,,,,0.0,Non prioritaire,minerai non présent dans la province
+étain,Kasaï,43.55214928357214,23.508171443101013,,,,,,0.0,Non prioritaire,minerai non présent dans la province
+or,Kasaï,1.1582060128142002,19.703790676949033,,,,,,0.0,Non prioritaire,minerai non présent dans la province
+coltan,Kasaï,,,,,,,,0.0,Non prioritaire,minerai non présent dans la province
+zinc,Kasaï,21.129441624365477,12.623245071781891,,,,,,0.0,Non prioritaire,minerai non présent dans la province
+diamant,Kasaï,,,,,,,,,À étudier,données insuffisantes

@@ -1,0 +1,16 @@
+minerai,annee,production_rdc_t,production_monde_t,prix_moyen_usd_t,origine,edition
+cuivre,2018,1230000.0,20400000.0,,auto,2020
+cuivre,2019,1300000.0,20000000.0,,auto,2020
+cobalt,2018,104000.0,148000.0,,auto,2020
+cobalt,2019,100000.0,144000.0,,auto,2021
+étain,2018,7400.0,318000.0,,auto,2020
+étain,2019,10000.0,310000.0,,auto,2020
+coltan,2018,740.0,1890.0,,auto,2020
+coltan,2019,580.0,1850.0,,auto,2021
+cobalt,2020,98000.0,142000.0,,auto,2022
+coltan,2020,780.0,2100.0,,auto,2022
+cobalt,2021,120000.0,170000.0,,auto,2022
+coltan,2021,790.0,1840.0,,auto,2023
+étain,2021,16700.0,305000.0,,auto,2023
+étain,2022,20000.0,310000.0,,auto,2023
+coltan,2022,860.0,2000.0,,auto,2023

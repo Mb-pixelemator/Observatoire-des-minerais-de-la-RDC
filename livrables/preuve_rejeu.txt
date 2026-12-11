@@ -1,0 +1,3 @@
+1er chargement : {'cours_mensuels': 1010, 'sites_miniers': 0, 'site_minerai': 0, 'production_rdc': 15, 'prix_spot': 5, 'exportations_rdc': 37}
+2e chargement  : {'cours_mensuels': 1010, 'sites_miniers': 0, 'site_minerai': 0, 'production_rdc': 15, 'prix_spot': 5, 'exportations_rdc': 37}
+Identiques : True
