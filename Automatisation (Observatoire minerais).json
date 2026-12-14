@@ -1,0 +1,521 @@
+{
+  "name": "Automatisation (Observatoire minerais)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -320,
+        0
+      ],
+      "id": "bb294b95-eeb9-4c77-a3bf-b4dfb2ca2568",
+      "name": "Chaque 1er du mois"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        -208
+      ],
+      "id": "d59f1e74-a7d7-4c67-b11c-1bcd2b476867",
+      "name": "Declencheur manuel"
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:8000/rafraichir",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "6363bec2-debb-4679-99a1-4cc694b9507a",
+      "name": "Rafraichir donnees"
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:8000/decision",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "minerai",
+              "value": "={{ $json.minerai }}"
+            },
+            {
+              "name": "province",
+              "value": "={{ $json.province }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 200
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        704,
+        0
+      ],
+      "id": "442dbd95-b6f7-4489-8965-21d9808bd636",
+      "name": "Appel API python",
+      "retryOnFail": true,
+      "waitBetweenTries": 500
+    },
+    {
+      "parameters": {
+        "jsCode": "const entrees = $('Entrees test').all();\nreturn $input.all().map((item, i) => {\n  const j = item.json;\n  const e = entrees[i].json;\n  const date = j.date ?? new Date().toISOString().slice(0, 16).replace('T', ' ');\n  const minerai = j.minerai ?? e.minerai;\n  const province = j.province ?? e.province;\n  return { json: {\n    date: date,\n    minerai: minerai,\n    province: province,\n    decision: j.decision ?? '',\n    raison: j.raison ?? '',\n    score_priorite: j.score_priorite ?? '',\n    cours_usd_t: j.cours_usd_t ?? '',\n    statut: j.statut ?? '',\n    message: j.message ?? '',\n    cle: `${minerai}|${province}|${date.slice(0, 7)}`\n  }};\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        0
+      ],
+      "id": "13ddc927-1d95-43a4-8d2d-c49b414dd91e",
+      "name": "Preparer journal"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1oD1WRHd6slU8V7f-i0Qk4uS_B9k_AkCKfkji_Rpoyoc",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Feuille 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1oD1WRHd6slU8V7f-i0Qk4uS_B9k_AkCKfkji_Rpoyoc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $json.date }}",
+            "minerai": "={{ $json.minerai }}",
+            "province": "={{ $json.province }}",
+            "decision": "={{ $json.decision }}",
+            "raison": "={{ $json.raison }}",
+            "score_priorite": "={{ $json.score_priorite }}",
+            "cours_usd_t": "={{ $json.cours_usd_t }}",
+            "statut": "={{ $json.statut }}",
+            "message": "={{ $json.message }}",
+            "cle": "={{ $json.cle }}"
+          },
+          "matchingColumns": [
+            "cle"
+          ],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "minerai",
+              "displayName": "minerai",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "province",
+              "displayName": "province",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "decision",
+              "displayName": "decision",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "raison",
+              "displayName": "raison",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "score_priorite",
+              "displayName": "score_priorite",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cours_usd_t",
+              "displayName": "cours_usd_t",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "statut",
+              "displayName": "statut",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "cle",
+              "displayName": "cle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1216,
+        0
+      ],
+      "id": "e2043c01-cadf-4c7e-af67-7199219bb58c",
+      "name": "Preparer journal2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "VxZB783tLZAbKhGN",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const minerais = [\"cuivre\", \"cobalt\", \"étain\", \"or\", \"coltan\", \"zinc\", \"diamant\"];\nconst provinces = [\"Lualaba\", \"Haut-Katanga\", \"Sud-Kivu\", \"Nord-Kivu\", \"Maniema\", \"Tanganyika\", \"Kasaï\"];\nconst sortie = [];\nfor (const m of minerais) for (const p of provinces) sortie.push({ json: { minerai: m, province: p } });\nreturn sortie;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "id": "055bb25c-4b63-4dbb-8a25-6c95658b5a3f",
+      "name": "Entrees test"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { minerai: \"cuivre\", province: \"Lualaba\" } },\n  { json: { minerai: \"étain\", province: \"Maniema\" } },\n  { json: { minerai: \"or\", province: \"Sud-Kivu\" } },\n  { json: { minerai: \"zinc\", province: \"Haut-Katanga\" } }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        224
+      ],
+      "id": "5d1c7cee-e4fc-4ecb-b34d-cfccb57a7530",
+      "name": "Minerais a resumer"
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:8000/decision",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "minerai",
+              "value": "={{ $json.minerai }}"
+            },
+            {
+              "name": "province",
+              "value": "={{ $json.province }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        304,
+        224
+      ],
+      "id": "001b5620-ed48-4f85-9615-67ba4a847c26",
+      "name": "Cours par minerai"
+    },
+    {
+      "parameters": {
+        "jsCode": "const nombre = (x, d = 0) => Number(x)\n  .toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d })\n  .replace(/[\\u202f\\u00a0]/g, ' ');\nconst MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];\nconst lignes = [];\nlet dernier = '';\nfor (const item of $input.all()) {\n  const j = item.json;\n  if (j.statut !== 'ok') continue;\n  dernier = j.date_cours;\n  const nom = j.minerai.charAt(0).toUpperCase() + j.minerai.slice(1);\n  const prix = nombre(j.cours_usd_t) + (j.minerai === 'or' ? ' <span style=\"color:#6B7280;font-size:12px\">(' + nombre(j.cours_usd_t / 32150.7466) + ' USD/once)</span>' : '');\n  const v = j.var_12m_pct;\n  const variation = (v === null || v === undefined) ? '–' : (v >= 0 ? '+' : '') + nombre(v, 1) + ' %';\n  const couleur = (v === null || v === undefined) ? '#6B7280' : (v >= 0 ? '#2E7D32' : '#C62828');\n  lignes.push('<tr><td style=\"padding:12px 8px;border-bottom:1px solid #E5E7EB;font-weight:600\">' + nom +\n    '</td><td align=\"right\" style=\"padding:12px 8px;border-bottom:1px solid #E5E7EB\">' + prix +\n    '</td><td align=\"right\" style=\"padding:12px 8px;border-bottom:1px solid #E5E7EB;font-weight:600;color:' + couleur + '\">' + variation + '</td></tr>');\n}\nif (lignes.length === 0) {\n  return [{ json: { sujet: 'Cours mensuels : aucun cours disponible',\n    message: \"<p>Aucun cours reçu. L'API Python est-elle lancée et la base remplie ?</p>\" } }];\n}\nconst mois = MOIS[parseInt(dernier.slice(5, 7), 10) - 1] + ' ' + dernier.slice(0, 4);\nconst html =\n'<div style=\"font-family:Segoe UI,Arial,sans-serif;max-width:640px;margin:0 auto;border:1px solid #D9DEE5;color:#1F2937\">' +\n'<div style=\"background:#1F3B5C;padding:32px\">' +\n'<div style=\"font-size:12px;letter-spacing:2px;color:#9FB3C8\">OBSERVATOIRE DES MINERAIS DE LA RDC</div>' +\n'<h1 style=\"margin:10px 0 0;font-size:32px;line-height:1.2;color:#FFFFFF\">Cours mensuels des minerais</h1>' +\n'<div style=\"margin-top:8px;font-size:16px;color:#D9DEE5\">' + mois + '</div></div>' +\n'<div style=\"padding:28px 32px\">' +\n'<p style=\"margin:0 0 16px;font-size:15px\">Bonjour,</p>' +\n'<p style=\"margin:0 0 20px;font-size:15px\">Voici les derniers cours mensuels disponibles, en dollars américains par tonne.</p>' +\n'<table width=\"100%\" style=\"border-collapse:collapse;font-size:15px\">' +\n'<tr style=\"background:#F5F6F8\"><th align=\"left\" style=\"padding:10px 8px\">Minerai</th><th align=\"right\" style=\"padding:10px 8px\">Cours (USD/t)</th><th align=\"right\" style=\"padding:10px 8px\">12 mois</th></tr>' +\nlignes.join('') + '</table>' +\n'<p style=\"margin:24px 0 0;font-size:12px;color:#6B7280\">Source : Banque mondiale (Pink Sheet), dernier mois disponible. Détail des décisions par province : voir le tableau de bord Power BI.</p>' +\n'</div></div>';\nreturn [{ json: { sujet: 'Observatoire des minerais – Cours de ' + mois, message: html } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        416
+      ],
+      "id": "a90a72de-fc99-4977-ba38-2f46504cfc82",
+      "name": "Rediger resumer"
+    },
+    {
+      "parameters": {
+        "sendTo": "uriel@kadea.co",
+        "subject": "= {{ $json.sujet }}",
+        "message": "={{ $json.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1216,
+        208
+      ],
+      "id": "7119ae48-30b2-403e-a228-3f4c11e04ed6",
+      "name": "Alerte priorité minerai * province",
+      "webhookId": "1233e7f0-0150-45ee-953f-eabdffe8e557",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "hjL7BBNja0RFnn6t",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "uriel@kadea.co",
+        "subject": "={{ $json.sujet }}",
+        "message": "={{ $json.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1232,
+        416
+      ],
+      "id": "370c9bae-c5ea-491a-b88b-498288a96ab8",
+      "name": "Cours mensuels",
+      "webhookId": "404b313f-c380-442c-a208-705545ed3d39",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "hjL7BBNja0RFnn6t",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const nombre = (x, d = 1) => Number(x).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/[\\u202f\\u00a0]/g, ' ');\nconst nom = s => s.charAt(0).toUpperCase() + s.slice(1);\nconst prio = $input.all().map(i => i.json)\n  .filter(j => j.decision === 'Prioritaire')\n  .sort((a, b) => Number(b.score_priorite) - Number(a.score_priorite));\nif (prio.length === 0) {\n  return [{ json: { sujet: 'Observatoire des minerais – Aucune combinaison prioritaire',\n    message: \"<p>Aucune combinaison minerai × province n'est classée Prioritaire ce mois-ci.</p>\" } }];\n}\nconst meilleur = prio[0];\nconst lignes = prio.map((j, i) =>\n  '<tr><td style=\"padding:10px 8px;border-bottom:1px solid #E5E7EB\">' + (i + 1) + '</td>' +\n  '<td style=\"padding:10px 8px;border-bottom:1px solid #E5E7EB;font-weight:600\">' + nom(j.minerai) + ' × ' + j.province + '</td>' +\n  '<td align=\"right\" style=\"padding:10px 8px;border-bottom:1px solid #E5E7EB;font-weight:600;color:#2E7D32\">' + nombre(j.score_priorite) + ' / 100</td></tr>').join('');\nconst html = '<div style=\"font-family:Segoe UI,Arial,sans-serif;max-width:640px;margin:0 auto;border:1px solid #D9DEE5;color:#1F2937\">' +\n  '<div style=\"background:#1F3B5C;padding:32px\">' +\n  '<div style=\"font-size:12px;letter-spacing:2px;color:#9FB3C8\">OBSERVATOIRE DES MINERAIS DE LA RDC</div>' +\n  '<h1 style=\"margin:10px 0 0;font-size:32px;line-height:1.2;color:#FFFFFF\">Meilleure combinaison : ' + nom(meilleur.minerai) + ' × ' + meilleur.province + '</h1>' +\n  '<div style=\"margin-top:8px;font-size:16px;color:#D9DEE5\">Score de priorité ' + nombre(meilleur.score_priorite) + ' / 100 · ' + prio.length + ' combinaison(s) prioritaire(s)</div></div>' +\n  '<div style=\"padding:28px 32px\"><p style=\"margin:0 0 16px;font-size:15px\">Classement des combinaisons Prioritaires :</p>' +\n  '<table width=\"100%\" style=\"border-collapse:collapse;font-size:15px\"><tr style=\"background:#F5F6F8\"><th align=\"left\" style=\"padding:10px 8px\">#</th><th align=\"left\" style=\"padding:10px 8px\">Combinaison</th><th align=\"right\" style=\"padding:10px 8px\">Score</th></tr>' + lignes + '</table>' +\n  '<p style=\"margin:24px 0 0;font-size:12px;color:#6B7280\">Décisions calculées sur les données publiques (Banque mondiale, USGS, IPIS, UN Comtrade). Détail dans le tableau de bord Power BI.</p></div></div>';\nreturn [{ json: { sujet: 'Observatoire des minerais – Meilleure combinaison : ' + nom(meilleur.minerai) + ' × ' + meilleur.province, message: html } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        208
+      ],
+      "id": "cb86f9f7-9151-44b9-84a7-e061f0cdba8b",
+      "name": "Meilleur décision"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chaque 1er du mois": {
+      "main": [
+        [
+          {
+            "node": "Rafraichir donnees",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rafraichir donnees": {
+      "main": [
+        [
+          {
+            "node": "Entrees test",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Minerais a resumer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Declencheur manuel": {
+      "main": [
+        [
+          {
+            "node": "Entrees test",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Minerais a resumer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Appel API python": {
+      "main": [
+        [
+          {
+            "node": "Preparer journal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparer journal": {
+      "main": [
+        [
+          {
+            "node": "Preparer journal2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Meilleur décision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Entrees test": {
+      "main": [
+        [
+          {
+            "node": "Appel API python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Minerais a resumer": {
+      "main": [
+        [
+          {
+            "node": "Cours par minerai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cours par minerai": {
+      "main": [
+        [
+          {
+            "node": "Rediger resumer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rediger resumer": {
+      "main": [
+        [
+          {
+            "node": "Cours mensuels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meilleur décision": {
+      "main": [
+        [
+          {
+            "node": "Alerte priorité minerai * province",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b7145f56-4c2b-48d9-9213-6963c88199bc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b6dae0b4f77086279b3f08d231e07831f6cd8e5d3364e4722b3ec165409ec2b8"
+  },
+  "nodeGroups": [],
+  "id": "A2CgjUXCExA99P8Z",
+  "tags": []
+}
